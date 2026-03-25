@@ -1,4 +1,6 @@
+import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
+import { CheckoutButton } from "@/components/CheckoutButton";
 import { Star } from "lucide-react";
 
 /**
@@ -11,6 +13,10 @@ import { Star } from "lucide-react";
  */
 
 export default function Home() {
+  // The userAuth hooks provides authentication state
+  // To implement login/logout functionality, simply call logout() or redirect to getLoginUrl()
+  let { user, loading, error, isAuthenticated, logout } = useAuth();
+
   const heroImage =
     "https://private-us-east-1.manuscdn.com/sessionFile/4GpaYAhrqmT1VNqhxxRAER/sandbox/n2iCbF5ifoA7Z4YR341ec9-img-1_1774408847000_na1fn_aGVyby1iYW5uZXI.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvNEdwYVlBaHJxbVQxVk5xaHh4UkFFUi9zYW5kYm94L24yaUNiRjVpZm9BN1o0WVIzNDFlYzktaW1nLTFfMTc3NDQwODg0NzAwMF9uYTFmbl9hR1Z5YnkxaVlXNXVaWEkucG5nP3gtb3NzLXByb2Nlc3M9aW1hZ2UvcmVzaXplLHdfMTkyMCxoXzE5MjAvZm9ybWF0LHdlYnAvcXVhbGl0eSxxXzgwIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJBV1M6RXBvY2hUaW1lIjoxNzk4NzYxNjAwfX19XX0_&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=BFG5CzRPy3BkGtKMzKGhBmDDQjqWb4E9jaIaK0f525KgYq26-Bj6cw6nINDrWm3W2pYBG2O6DwsCf2bWZwuVon~xpEP~DWSXp37t9S-FaLtm6dc-p9gp~Ci9P4c3n9qUf0yIFG2YZJTh2vCRiNMuDCZ0SrPoENKiYhFw~K1xF4laXKNxKGIA4IccFBTk5OxGHeYJ94PJo1YoULbg7IO-6E7sKSFOOgmxcWDlln76JqBquQoQpVi~y1euwekCnWiml~abMQOSzIlukTS-2driuibvHcX0JbxbaRGhji-Me2EffqsFmrXS2SeaiN~i-efCd3ig5Gv4CJn-SGsLTJzvIw__";
 
@@ -132,12 +138,10 @@ export default function Home() {
               business with confidence.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <Button
-                size="lg"
+              <CheckoutButton
+                productKey="EBOOK"
                 className="bg-[#d4a574] hover:bg-[#c49464] text-white font-semibold"
-              >
-                Get Instant Access
-              </Button>
+              />
               <Button
                 size="lg"
                 variant="outline"
@@ -340,12 +344,11 @@ export default function Home() {
             phone negotiation skills and closed more deals.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button
-              size="lg"
+            <CheckoutButton
+              productKey="EBOOK"
               className="bg-[#d4a574] hover:bg-[#c49464] text-white font-semibold"
-            >
-              Get Instant Access Now
-            </Button>
+              children="Get Instant Access Now"
+            />
             <Button
               size="lg"
               variant="outline"
